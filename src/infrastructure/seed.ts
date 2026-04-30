@@ -1,0 +1,88 @@
+import type { Order } from "../domain/order.js";
+
+export const seedOrders: Order[] = [
+  {
+    orderId: "ord_demo_001",
+    customerId: "cus_001",
+    currency: "NGN",
+    status: "DELIVERED",
+    createdAt: "2026-04-30T00:00:00.000Z",
+    fulfillments: [
+      {
+        fulfillmentId: "ful_001",
+        status: "DELIVERED",
+        shippingFee: 250000,
+      },
+    ],
+    items: [
+      {
+        lineItemId: "li_phone_case",
+        sku: "PHONE-CASE-BLK",
+        name: "Phone Case",
+        quantity: 2,
+        unitPrice: 500000,
+        unitWeightGrams: 200,
+        proratedDiscount: 40000,
+        proratedVat: 70000,
+        fulfillmentId: "ful_001",
+        returnedQuantity: 0,
+        cancelledQuantity: 0,
+      },
+      {
+        lineItemId: "li_headphones",
+        sku: "HEADPHONES-001",
+        name: "Wireless Headphones",
+        quantity: 1,
+        unitPrice: 1500000,
+        unitWeightGrams: 600,
+        proratedDiscount: 90000,
+        proratedVat: 105000,
+        fulfillmentId: "ful_001",
+        returnedQuantity: 0,
+        cancelledQuantity: 0,
+      },
+      {
+        lineItemId: "li_charger",
+        sku: "USB-C-CHARGER",
+        name: "USB-C Charger",
+        quantity: 2,
+        unitPrice: 350000,
+        unitWeightGrams: 300,
+        proratedDiscount: 70000,
+        proratedVat: 49000,
+        fulfillmentId: "ful_001",
+        returnedQuantity: 0,
+        cancelledQuantity: 0,
+      },
+    ],
+  },
+  {
+    orderId: "ord_cancel_001",
+    customerId: "cus_002",
+    currency: "NGN",
+    status: "PAYMENT_CAPTURED",
+    createdAt: "2026-04-30T00:00:00.000Z",
+    fulfillments: [
+      {
+        fulfillmentId: "ful_002",
+        status: "ALLOCATED",
+        shippingFee: 150000,
+      },
+    ],
+    items: [
+      {
+        lineItemId: "li_sneakers",
+        sku: "SNEAKERS-42",
+        name: "Sneakers",
+        quantity: 1,
+        unitPrice: 2200000,
+        unitWeightGrams: 900,
+        proratedDiscount: 0,
+        proratedVat: 154000,
+        fulfillmentId: "ful_002",
+        returnedQuantity: 0,
+        cancelledQuantity: 0,
+      },
+    ],
+  },
+];
